@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio — Motion, Campaign, Graphic Design</title>
+<meta name="description" content="A collection of motion graphics, campaigns and branding, graphic design, and personal projects.">
+<meta name="theme-color" content="#A8D5BA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%238FC4A6'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23FAFCFB'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23E88D67'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<a class="skip" href="#work">Skip to the work</a>
+
+<!-- decorative layers: film grain + click effects + custom cursor + scroll progress -->
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+<canvas class="fx" id="fx" aria-hidden="true"></canvas>
+
+<div class="cursor" id="cursor" aria-hidden="true">
+  <svg class="cursor__hand" viewBox="0 0 52 66" width="38" height="48" focusable="false">
+    <!-- paper halo so the fingertip stays readable on dark ground -->
+    <g class="cursor__halo" fill="#FAFCFB" stroke="#FAFCFB" stroke-linejoin="round">
+      <path d="M10 8 V26" stroke-width="16" stroke-linecap="round" fill="none"/>
+      <path d="M33 39 L43 25" stroke-width="15" stroke-linecap="round" fill="none"/>
+      <path d="M12 26 H32 C38 26 42 30 42 36 V43 C42 49 37 54 30 54 H21 C13 54 8 49 8 42 V34 C8 29 9 26 12 26 Z" stroke-width="6"/>
+      <rect x="15" y="52" width="24" height="11" rx="4" stroke-width="5"/>
+    </g>
+    <!-- glove -->
+    <g class="cursor__glove" fill="#14211B">
+      <path d="M10 8 V26" stroke="#14211B" stroke-width="11" stroke-linecap="round" fill="none"/>
+      <path d="M33 39 L43 25" stroke="#14211B" stroke-width="10" stroke-linecap="round" fill="none"/>
+      <path d="M12 26 H32 C38 26 42 30 42 36 V43 C42 49 37 54 30 54 H21 C13 54 8 49 8 42 V34 C8 29 9 26 12 26 Z"/>
+      <rect x="15" y="52" width="24" height="11" rx="4"/>
+    </g>
+    <!-- sage panel, terra stitching, sky sensor -->
+    <g class="cursor__detail">
+      <rect x="13" y="33" width="15" height="10" rx="3.5" fill="#A8D5BA"/>
+      <path d="M7 17.5 H14" stroke="#E88D67" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M9 40 H12" stroke="#E88D67" stroke-width="1.6" stroke-linecap="round"/>
+      <circle cx="31" cy="43" r="3.4" fill="#A7D8F2"/>
+      <rect x="15" y="55" width="24" height="2.4" fill="#A7D8F2"/>
+      <circle class="cursor__tip" cx="10" cy="8" r="2.6" fill="#E88D67"/>
+    </g>
+  </svg>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header class="site-head" id="site-head">
+  <div class="site-head__inner">
+    <a class="brand" href="#top" aria-label="Back to top">
+      <span class="brand__mark" aria-hidden="true"><i></i><b></b></span>
+      <span class="brand__text">
+        <strong data-site="name">YOUR NAME</strong>
+        <small><span data-site="role">Motion Designer</span></small>
+      </span>
+    </a>
+
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <ul id="nav-list">
+        <!-- filled by app.js -->
+      </ul>
+      <a class="nav-cta" href="#contact">Contact <span aria-hidden="true">&nearr;</span></a>
+    </nav>
+
+    <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <img class="hero__photo" src="assets/img/Salinan%20DSC00096.JPG" alt="" aria-hidden="true">
+
+    <!-- surreal ornaments: blob, ring, cut-out field, cross, dot -->
+    <div class="hero__deco" aria-hidden="true">
+      <span class="deco-ring"></span>
+      <span class="deco-quarter"></span>
+      <span class="deco-cross"></span>
+      <span class="deco-dot"></span>
+      <span class="deco-tri"></span>
+      <span class="deco-square"></span>
+      <span class="deco-half"></span>
+      <span class="deco-sun"></span>
+      <span class="deco-grid"></span>
+      <span class="deco-bars"></span>
+    </div>
+
+    <div class="wrap hero__inner">
+      <div class="hero__copy">
+        <p class="eyebrow">
+          <span class="eyebrow__tag">Portfolio</span>
+          <span class="eyebrow__sep" aria-hidden="true">/</span>
+          <span data-site="heroNote">2023 — 2025</span>
+        </p>
+
+        <h1 class="hero__title" id="hero-title">
+          <span class="hero__line name-texture" data-hero-name="name">YOUR<br>NAME</span>
+          <span class="hero__line hero__line--out name-texture" data-hero-name="last">Designer</span>
+        </h1>
+
+        <p class="hero__tagline" data-site="tagline">Making movement, shape, and colour work for a story.</p>
+
+        <div class="hero__actions">
+          <a class="btn btn--solid" href="#work" data-magnet>See the work <span aria-hidden="true">&darr;</span></a>
+          <a class="btn btn--ghost" href="#contact" data-magnet>Start a project</a>
+        </div>
+
+        <ul class="hero__facts">
+          <li><span class="hero__facts-k">Based in</span><span data-site="location">Jakarta</span></li>
+          <li><span class="hero__facts-k">Focus</span><span>Motion · Brand · Campaign</span></li>
+          <li><span class="hero__facts-k">Status</span><span class="live"><i aria-hidden="true"></i><span data-site="available">Open for new projects</span></span></li>
+        </ul>
+      </div>
+
+      <div class="hero__stage">
+        <div class="stage3d" id="stage3d">
+          <!-- soft aura anchored to the 3D stage: never clipped, never behind text -->
+          <span class="stage-aura" aria-hidden="true"></span>
+          <canvas id="scene3d" aria-hidden="true"></canvas>
+          <div class="stage3d__fallback" aria-hidden="true">
+            <span class="cube">
+              <i class="cube__f cube__f--1"></i><i class="cube__f cube__f--2"></i>
+              <i class="cube__f cube__f--3"></i><i class="cube__f cube__f--4"></i>
+              <i class="cube__f cube__f--5"></i><i class="cube__f cube__f--6"></i>
+            </span>
+          </div>
+          <span class="stage3d__ring" aria-hidden="true"></span>
+          <span class="stage3d__ring stage3d__ring--2" aria-hidden="true"></span>
+          <div class="stage3d__hud" aria-hidden="true">
+            <span class="stage3d__hud-row"><b>OBJ_01</b> / SAGE CORE</span>
+            <span class="stage3d__hud-row">ROT <i id="hud-rot">000.0</i>&deg;</span>
+            <span class="stage3d__hud-row">MODE <i id="hud-mode">WEBGL</i></span>
+          </div>
+          <span class="stage3d__hint" aria-hidden="true">Move the cursor &#8635;</span>
+        </div>
+      </div>
+    </div>
+
+    <a class="hero__scroll" href="#work" aria-label="Scroll to the work">
+      <span aria-hidden="true">&darr;</span> scroll
+    </a>
+  </section>
+
+  <!-- ============ MARQUEE ============ -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track" id="marquee-track">
+      <span>Motion Graphics</span><i>&#9679;</i><span>Campaigns &amp; Branding</span><i>&#9650;</i><span>Graphic Design</span><i>&#9632;</i><span>Personal Projects</span><i>&#9679;</i>
+      <span>Motion Graphics</span><i>&#9679;</i><span>Campaigns &amp; Branding</span><i>&#9650;</i><span>Graphic Design</span><i>&#9632;</i><span>Personal Projects</span><i>&#9679;</i>
+    </div>
+  </div>
+
+  <!-- ============ BAUHAUS FORM STRIP (pure ornament) ============ -->
+  <div class="forms" aria-hidden="true">
+    <div class="wrap forms__inner">
+      <span class="forms__label">Form<br>Study</span>
+      <div class="forms__row">
+        <span class="forms__item"><i class="shape shape--circle"></i><b>01</b><em>Kreis</em></span>
+        <span class="forms__item"><i class="shape shape--square"></i><b>02</b><em>Quadrat</em></span>
+        <span class="forms__item"><i class="shape shape--tri"></i><b>03</b><em>Dreieck</em></span>
+        <span class="forms__item"><i class="shape shape--half"></i><b>04</b><em>Halbkreis</em></span>
+        <span class="forms__item"><i class="shape shape--bar"></i><b>05</b><em>Linie</em></span>
+      </div>
+      <span class="forms__meta">Grid &middot; Type &middot; Colour</span>
+    </div>
+  </div>
+
+  <!-- ============ WORK INDEX ============ -->
+  <section class="index-sec" id="work" aria-labelledby="index-title">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="kicker"><span>Index</span> 00</p>
+        <h2 class="sec-head__title" id="index-title">Work by category</h2>
+        <p class="sec-head__note">Four sections, split by the kind of work. Pick one to jump straight there.</p>
+        <a class="btn btn--solid" href="#work-sections" data-magnet data-all-projects-link>All Projects <span aria-hidden="true">&nearr;</span></a>
+      </header>
+      <ul class="toc" id="toc"><!-- filled by app.js --></ul>
+    </div>
+    <div class="toc__preview" id="toc-preview" aria-hidden="true"><img alt="" id="toc-preview-img" width="480" height="360"></div>
+  </section>
+
+  <!-- ============ ONE SECTION PER CATEGORY ============ -->
+  <div id="work-sections"><!-- filled by app.js --></div>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="about" id="about" aria-labelledby="about-title">
+    <div class="wrap about__inner">
+      <div class="about__aside">
+        <figure class="about__photo" id="about-photo">
+          <div class="about__photo-art" aria-hidden="true">
+            <span class="ph-circle"></span>
+            <span class="ph-bar"></span>
+            <span class="ph-tri"></span>
+            <span class="ph-ring"></span>
+          </div>
+          <figcaption data-site="name">YOUR NAME</figcaption>
+        </figure>
+        <dl class="stats" id="about-stats"><!-- filled by app.js --></dl>
+      </div>
+
+      <div class="about__body">
+        <p class="kicker"><span>About</span> 05</p>
+        <h2 class="sec-head__title" id="about-title">How I work</h2>
+        <div class="about__text" id="about-text"><!-- filled by app.js --></div>
+
+        <h3 class="about__sub">Tools &amp; skills</h3>
+        <ul class="chips" id="about-tools"><!-- filled by app.js --></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <span class="eye" id="eye" aria-hidden="true">
+      <span class="eye__iris"><i></i></span>
+    </span>
+    <div class="wrap">
+      <p class="kicker"><span>Contact</span> 06</p>
+      <h2 class="contact__title" id="contact-title">Got a project?<br><span>Let's talk.</span></h2>
+      <p class="contact__lead">Send a short brief, some visual references, or just a question. I reply within one or two working days.</p>
+      <ul class="contact__list" id="contact-list"><!-- filled by app.js --></ul>
+      <a class="btn btn--solid contact__projects" href="#work-sections" data-magnet data-all-projects-link>All Projects <span aria-hidden="true">&nearr;</span></a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap site-foot__inner">
+    <span class="site-foot__shapes" aria-hidden="true"><i></i><i></i><i></i></span>
+    <p>&copy; <span id="year">2025</span> <span data-site="name">YOUR NAME</span></p>
+    <p class="site-foot__meta">Grid, form, and colour &mdash; redrawn every day.</p>
+    <a href="#top" class="site-foot__top">Back to top &uarr;</a>
+  </div>
+</footer>
+
+<!-- ============ PROJECT MODAL ============ -->
+<div class="modal" id="modal" hidden>
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
+    <button class="modal__close" type="button" data-close aria-label="Close project detail">
+      <span aria-hidden="true">&times;</span>
+    </button>
+    <div class="modal__media">
+      <img id="modal-img" alt="" width="800" height="600">
+      <video id="modal-video" controls muted playsinline preload="metadata" hidden></video>
+      <audio id="modal-audio" controls preload="metadata" hidden></audio>
+      <span class="modal__media-tag" id="modal-media-tag" aria-hidden="true">FRAME</span>
+    </div>
+    <div class="modal__body">
+      <p class="modal__kicker" id="modal-kicker">Category</p>
+      <h2 class="modal__title" id="modal-title">Title</h2>
+      <p class="modal__desc" id="modal-desc"></p>
+      <dl class="modal__facts">
+        <div><dt>Client</dt><dd id="modal-client">—</dd></div>
+        <div><dt>Year</dt><dd id="modal-year">—</dd></div>
+        <div><dt>Role</dt><dd id="modal-role">—</dd></div>
+        <div><dt>Tools</dt><dd id="modal-tools">—</dd></div>
+      </dl>
+      <ul class="tags" id="modal-tags"></ul>
+      <a class="btn btn--solid modal__link" id="modal-link" href="#" target="_blank" rel="noopener" hidden>View project <span aria-hidden="true">&nearr;</span></a>
+    </div>
+  </div>
+</div>
+
+<noscript>
+  <p style="padding:24px;text-align:center;font-family:system-ui,sans-serif">
+    Turn on JavaScript to see the work and project details.
+  </p>
+</noscript>
+
+<!-- content is rendered by app.js first, so the 3D scene never blocks the work list.
+     Static site: bump the ?v= number on a file whenever you edit it,
+     otherwise returning visitors keep the old cached copy. -->
+<script src="assets/js/data.js?v=3"></script>
+<script src="assets/js/app.js?v=2"></script>
+<script src="assets/js/fx.js?v=1"></script>
+<script src="assets/js/vendor/three.min.js?v=1"></script>
+<script src="assets/js/scene3d.js?v=2"></script>
+</body>
+</html>
